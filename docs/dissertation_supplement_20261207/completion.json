@@ -1,0 +1,16 @@
+{
+  "original_pdf_sha256": "4b19551bf12b3e3248affa198bdaa47916383649843de6b0fda91d2312c49970",
+  "source_sha": "857ae72deb3443ceb7eff635ee7d74e20cb9d59b",
+  "existing_media_episodes": 144,
+  "existing_media_clips": 720,
+  "token_audit_rows": 540,
+  "exact_identical_token_video_pairs": 15,
+  "figures": 6,
+  "judge_7B_subset_episodes": 12,
+  "judge_32B_courier_episodes": 2,
+  "human_ratings_collected": 0,
+  "large_batch": "paused_by_user",
+  "large_batch_completed_clips": 0,
+  "new_metric": "pilot_not_validated",
+  "short_work": "complete"
+}

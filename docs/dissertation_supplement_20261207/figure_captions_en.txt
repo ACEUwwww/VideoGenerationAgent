@@ -1,0 +1,44 @@
+Figure 1. Qualitative example of cross-shot character consistency, not overall video quality.
+The independent and planned conditions use Wan2.1-T2V-1.3B, brief 1, repeat 1,
+the same five seeds (100–104), 832 x 480 pixels and 81 frames at 16 fps per shot.
+Frames were decoded at round(0.60 x 81) = frame 49 (3.0625 s). Stored scores are
+2/5 and 4/5. The independent condition changes clothing colours, garment types,
+headwear and accessories; the planned condition largely retains a dark jacket and
+backpack. The planned row still varies in face, hairstyle and jacket details.
+The original two-arm experiment also changes language and scene content; this
+selected example is illustrative and is not an anchor-only causal comparison.
+
+Figure 2. Temporal sensitivity of the same example. Each row uses fixed 20%, 60%
+or 80% sampling, with the exact frame index and video hash retained in the manifest.
+Showing three positions reduces reliance on one favourable still; it does not
+measure every frame or replace a full-video human assessment. Legacy scores apply
+to the original scoring protocol, not separately to each displayed row.
+
+Figure 3. A counterexample selected without visual cherry-picking: the minimum
+stored full-plan minus scene-only score difference across the 18 ablation conditions.
+This pair is cogvideox5b, brief 2, repeat 0:
+scene-only 4/5 and full plan 3/5 (difference -1).
+The aggregate anchor benefit does not imply improvement for every individual episode.
+These are historical scores rather than new human ground truth.
+
+Figure 4. All 18 paired conditions in the repeated study. The 2-to-4 illustrated
+pair is highlighted so that the selected example can be located in the full sample.
+Thin lines show each model/brief/repeat condition; the two models share plans and
+conditions within a brief are not statistically independent new stories.
+
+Figure 5. Reconstructed text-encoder exposure for all 45 prompts per ablation arm
+and model. The audit uses locally retained tokenizers and the installed pipeline's
+preprocessing and default limits (CogVideoX: 226; Wan: 512). Counts include special
+tokens and exclude padding. Historical generation did not record token IDs, so
+this is a reconstruction; it is supported by a direct identity check on retained
+outputs. For 15/45 CogVideoX full-plan prompts, full-plan and padded-plan inputs
+become exactly identical after truncation. All 15 corresponding video pairs are
+byte-identical and have zero decoded-pixel difference. This subset did not receive
+an effective length intervention. Wan retains distinct inputs for every pair.
+
+Figure 6. Diagnostic controls for evidence availability. One retained clear-person
+frame and one retained frame with no discernible identity are each repeated five
+times. Both local Qwen2.5-VL sizes assign legacy scores of 5 and 1, respectively.
+The 32B visibility-aware pilot instead returns identity 5 and NA. This is a
+constructed metric diagnostic, not a generated-video treatment comparison or
+human validation. The displayed image in each panel is the repeated source frame.

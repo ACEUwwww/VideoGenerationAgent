@@ -1,0 +1,41 @@
+Suggested insertion after Section 5.2 (prompt-content ablation)
+
+An audit of the retained tokenizers and pipeline preprocessing shows that the
+padding manipulation did not uniformly increase text-encoder exposure. For
+CogVideoX, 15 of 45 full prompts and all 45 padded prompts exceed the 226-token
+limit. In 15 paired clip positions, the full and padded inputs become identical
+after truncation; the corresponding retained MP4 files are also byte-identical,
+with zero decoded-pixel difference. Mean effective exposure increases from 206.60
+to 226.00 tokens, despite a much larger change in character count. Wan uses a
+512-token limit: no full prompt and six padded prompts are truncated, and mean
+effective exposure increases from 212.27 to 402.64 tokens. Consequently, the pooled
+near-zero score contrast should be interpreted as no detected effect of this
+specific padding procedure, not equivalence across effective prompt lengths.
+A future length control should predefine post-tokenization lengths and preserve
+the complete appearance anchor within the encoder window.
+
+Suggested insertion after Section 5.1 (qualitative evidence)
+
+Figure 1 illustrates the courier episode for Wan2.1, brief 1, repeat 1. The legacy
+character scores are two and four. The most directly observable improvement is
+wardrobe continuity: independent shots change garment colour, headwear and
+accessories, whereas the planned shots largely retain a dark jacket and backpack.
+Facial appearance, hairstyle and jacket trim still vary. Figure 2 samples the same
+videos at three temporal positions, while Figure 4 places the selected pair among
+all eighteen conditions. Figure 3 deliberately displays the lowest anchor gain
+in the ablation, showing that the aggregate result does not imply improvement for
+every individual episode. These examples support a specific visual interpretation
+of the recorded score, rather than a claim of overall cinematic superiority.
+
+Suggested insertion in Section 5.8 (evaluation validity)
+
+The retained media were audited at 720 clip positions, all of which decode. The
+ablation includes one all-black stream repeated in three condition positions,
+which supplies no identity evidence. In a separate diagnostic, the legacy rubric
+assigns a low character score to five repetitions of an image without discernible
+identity, despite the absence of an observable identity change. A visibility-aware
+pilot can abstain in this case, but its responses still include formatting failures
+and explanations that conflate wardrobe with identity. It is therefore not adopted
+as a validated replacement measure. Blinded human annotation is required to
+separate identity preservation, trait visibility, wardrobe and visual quality;
+the prepared rating sheets contain no fabricated or model-substituted human data.

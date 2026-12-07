@@ -1,0 +1,84 @@
+COMPLETED SHORT SUPPLEMENT — 7 December 2026
+
+Original PDF preserved byte-for-byte: 4b19551bf12b3e3248affa198bdaa47916383649843de6b0fda91d2312c49970
+Repository source: 857ae72deb3443ceb7eff635ee7d74e20cb9d59b
+Only local RTX 5090 devices 0 and 1 were used. No hosted generation/judge calls.
+The user deferred the 12-hour generation experiment. No long batch is running.
+
+1. Qualitative evidence
+Six ready-to-use figures are provided with English captions. The main 2-versus-4
+example is a historical Wan2.1 courier pair; it illustrates wardrobe continuity,
+not proven face identity or overall movie quality. Three-time-point views and the
+full 18-pair score plot put this selected example into context. A deterministic
+counterexample uses the lowest planned-minus-scene gain: CogVideoX brief 2,
+repeat 0, scene-only 4 versus full plan 3. Improvement is not universal.
+
+2. Media verification
+All 720 retained video positions decode successfully: 180 in the repeat study and
+540 in the six-arm ablation. They correspond to 144 five-shot episode records.
+Hashes and exact three-time sampling indices are included. These are locally
+available historical assets; this audit is not a fresh rerender and does not imply
+that all underlying videos have been released publicly. The ablation has 524 unique
+MP4 byte streams. One all-zero 41-frame stream occurs in three condition positions
+(CogVideoX brief 1, repeat 2, shot index 1: scene/full/padded). It contains no
+identity evidence. These positions remain in the historical results; they are not
+silently removed or counted as successful identity observations.
+
+3. Encoder-exposure audit: the main new finding
+For CogVideoX, the 226-token limit truncates 15/45 full-plan prompts and all 45/45
+padded prompts. Mean exposure grows only from 206.60 to 226.00 tokens (+19.40),
+despite mean untruncated lengths of 219.78 and 403.51 tokens. Fifteen paired
+full/padded inputs become token-for-token identical. All 15 corresponding MP4 pairs
+are byte-identical and their decoded pixel MSE and maximum difference are zero.
+The padding manipulation is therefore absent in one third of these clip positions.
+For Wan, the 512-token limit truncates 0/45 full and 6/45 padded prompts. Mean
+exposure grows from 212.27 to 402.64 tokens (+190.38); no full/padded token pair
+is identical. Stored full-minus-padded score means are +0.222 for CogVideoX and
+-0.111 for Wan (nine episode pairs each). Report the models separately and retain
+the narrow conclusion: no detected effect of the implemented padding treatment.
+Do not conclude that effective token length is irrelevant or statistically equivalent.
+The token audit reconstructs the installed pipeline preprocessing rather than
+claiming that historical token IDs were logged. Byte-identical outputs corroborate
+the ineffective-intervention subset directly.
+
+4. Judge checks: diagnostic evidence, not a replacement validated metric
+The second local judge (Qwen2.5-VL-7B, BF16) re-scored a fixed, balanced subset:
+both generators, all three briefs, repeat 1, both conditions = 12 episodes.
+Exact agreement with archived 32B scores is 4/12, with mean absolute
+ordinal-score difference 1.25. This includes a judge-size change and reconstructed
+frame presentation; it is not a pure measurement of stochastic judge repeatability.
+Both sizes also re-scored the courier pair using the same current inputs. The raw
+responses and the archived 2/4 values are retained separately, never overwritten.
+Their current legacy scores are 1/5 and 5/5 rather than the archived 2/5 and 4/5.
+The 32B visibility-aware pilot separates wardrobe (2 versus 4), identity (2 versus
+3) and static fidelity (4 versus 4). These are one-pair diagnostic outputs, not
+validated component metrics or evidence for a population-level effect.
+
+The visibility-aware prompt was piloted rather than promoted to the primary metric.
+An initial JSON prompt elicited copied default values and was rejected. The revised
+labelled prompt passes clear-person/no-person controls semantically, but some
+responses remain malformed or contradict their own explanation. In particular,
+the 7B courier-control response gives identity/wardrobe 1 while describing the
+outfit as consistent; the 32B identity explanation still cites clothes despite
+instructions to separate them. Thus these new identity scores are unvalidated and
+must not be used as independent confirmation of face preservation. This is direct
+evidence for a visibility-aware, human-calibrated evaluation, not a reason to keep
+tuning prompts until a preferred result appears.
+
+5. Human review ready; no human results claimed
+human_review_blinded.zip contains twelve anonymised episodes, three sampled times
+per shot, independent-rating instructions and an EMPTY CSV. Give only that archive
+to raters. Keep human_review_key_DO_NOT_SEND_TO_RATERS.json with the coordinator.
+Collect at least two independent human assessments of identity, visibility,
+wardrobe and static quality. Do not fill the sheet with agent or VLM ratings.
+
+6. Deferred generation and remaining experiments
+The frozen extension contains 12 newly authored stories, two video models, four
+appearance conditions and five shots: 480 clips. Only two feasibility clips were
+completed (Wan 142.35 s, CogVideoX 177.53 s), and they are not experiment samples.
+The two long workers were stopped before recording any of the 480 planned clips.
+The full factorial, token-order/length interventions and matched reference-frame
+versus tail-chaining capability study remain deferred. Human calibration and a
+valid effective-token length control should precede large-scale rerendering.
+Matched end-to-end audio/composition and external-workflow replication remain
+separate gaps; these short audits do not establish those outcomes.
